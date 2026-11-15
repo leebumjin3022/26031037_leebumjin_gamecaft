@@ -15,6 +15,7 @@ public static class GameBalance
     public const double ClashWindow = .09; // 공격 시작 시각 차이 허용 초 (준비 시간 이내 권장)
     public const float KnockbackSpeed = 340, KnockbackDecay = 1100; // 초기속도 px/s, 감속 px/s²
     public const double HitStun = .24; // 피격 행동 불가 초
+    public const double AttackerHitStop = .05, VictimHitStop = .12;
     public const double DiceDuration = 1.1, Countdown = 3; // 연출/시작 대기 초
     public const double Step = 1.0 / 120, MaxElapsed = .1; // 물리 간격 / 긴 멈춤 최대 누적 초
     public static readonly bool CancelAttackOnHit = true; // 임시 정책

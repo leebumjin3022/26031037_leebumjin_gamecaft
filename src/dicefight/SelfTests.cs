@@ -64,7 +64,7 @@ internal static class SelfTests
             Check(c.HitEffects[0].X>=c.Players[1].X-40); Wait(c,10); Check(c.HitEffects.Count==1);
             Wait(c,50); Check(c.HitEffects.Count==0); c.Reset(8,8,100,100); Check(c.HitEffects.Count==0);
         });
-        Test("빗나감/상쇄는 충격파 없음, 동시 적중은 2개",()=> {
+        Test("빗나감/상쇄는 적중 효과 없음, 동시 적중은 2개",()=> {
             var c=Duel(); c.Players[1].X=950; c.Step(new(Attack:true),default); Wait(c,20); Check(c.HitEffects.Count==0);
             c=Duel(); c.Step(new(Attack:true),new(Attack:true)); Wait(c,20); Check(c.Notice=="상쇄!" && c.HitEffects.Count==0);
             c=Duel(); c.Step(new(Attack:true,Height:AttackHeight.High),new(Attack:true,Height:AttackHeight.Low)); Wait(c,20); Check(c.HitEffects.Count==2);
@@ -121,6 +121,7 @@ internal static class SelfTests
         failed += HeavyAttackTests.Run(report);
         failed += DiveAttackTests.Run(report);
         failed += ProjectileTests.Run(report);
+        failed += HitStopTests.Run(report);
         report.Add($"총 {report.Count}개 / 실패 {failed}개"); File.WriteAllLines(Path.Combine(AppContext.BaseDirectory,"self-test-results.txt"),report); return failed==0?0:1;
     }
 }

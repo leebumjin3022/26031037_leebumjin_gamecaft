@@ -25,7 +25,7 @@ public sealed class GameSession
         if (Screen == Screen.Main) { Restart(); return; }
         if (Screen == Screen.Result)
         {
-            if (Combat.Time - Combat.ResultStarted < ResourceMap.ResultDelay) return;
+            if (Combat.Time - Combat.ResultStarted < ResourceMap.ResultDelay + GameBalance.VictimHitStop) return;
             Restart(); Screen = Screen.Main; return;
         }
         if (Screen != Screen.Dice || Rolling) return;

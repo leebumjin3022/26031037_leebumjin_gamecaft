@@ -8,7 +8,7 @@ public sealed class AttackInputResolver
     public PlayerCommand Resolve(PlayerCommand raw, Fighter player, Fighter other, double now)
     {
         var command=raw with { Attack=false, Special=false };
-        if(player.Stun>0 || player.Charging || player.Attack!=null || raw.Jump)
+        if(player.HitStopRemaining>1e-8 || player.Stun>0 || player.Charging || player.Attack!=null || raw.Jump)
         { Clear(); return command; }
         if(!player.Grounded)
         { Clear(); return command with { Attack=raw.Attack }; }

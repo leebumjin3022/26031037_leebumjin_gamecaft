@@ -40,7 +40,7 @@ internal sealed class GameRenderer(GameSession session, GameAssets resources)
         else
         {
             g.DrawLine(Color.FromArgb(170, 255, 255, 255), 30, GameBalance.Floor, 1170, GameBalance.Floor);
-            DrawFighter(g, 0); DrawFighter(g, 1); DrawProjectiles(g); DrawHitEffects(g); DrawHud(g, 0); DrawHud(g, 1);
+            DrawFighter(g, 0); DrawFighter(g, 1); DrawProjectiles(g); DrawHitEffects(g); DrawClashEffects(g); DrawHud(g, 0); DrawHud(g, 1);
             if (Session.Screen == Screen.Countdown)
             {
                 Panel(g, new(420, 240, 360, 170));
@@ -49,7 +49,7 @@ internal sealed class GameRenderer(GameSession session, GameAssets resources)
             }
             if (Session.Combat.Time < Session.Combat.NoticeUntil)
                 Picture(g, ResourceMap.ClashImage, new(430, 175, 340, 170));
-            if (Session.Screen == Screen.Result && Session.Combat.Time - Session.Combat.ResultStarted >= ResourceMap.ResultDelay)
+            if (Session.Screen == Screen.Result && Session.Combat.Time - Session.Combat.ResultStarted >= ResourceMap.ResultDelay + GameBalance.VictimHitStop)
             {
                 Panel(g, new(300, 190, 600, 310));
                 string? logo = Session.Combat.Result.StartsWith("1P") ? ResourceMap.BlueWin : Session.Combat.Result.StartsWith("2P") ? ResourceMap.RedWin : null;
@@ -140,11 +140,24 @@ internal sealed class GameRenderer(GameSession session, GameAssets resources)
         {
             int frame = (int)((Session.Combat.Time - effect.Started) * ResourceMap.ShockwaveFps);
             if (frame < 0 || frame >= ResourceMap.ShockwaveFrames) continue;
-            float size = effect.Heavy ? ResourceMap.HeavyImpactSize : ResourceMap.ShockwaveSize;
+            float size = effect.ProjectileOwner >= 0 ? ResourceMap.ProjectileHitSize : effect.Heavy ? ResourceMap.HeavyImpactSize : ResourceMap.ShockwaveSize;
             var saved = g.Save(); g.TranslateTransform(effect.X, effect.Y);
             g.ScaleTransform(effect.Direction, 1);
-            Picture(g, effect.Heavy ? ResourceMap.HeavyImpact(frame) : ResourceMap.Shockwave(frame), new(-size / 2, -size / 2, size, size));
+            string path = effect.ProjectileOwner >= 0 ? ResourceMap.ProjectileHit(effect.ProjectileOwner,frame)
+                : effect.Heavy ? ResourceMap.HeavyImpact(frame) : ResourceMap.Shockwave(frame);
+            Picture(g, path, new(-size / 2, -size / 2, size, size));
             g.Restore(saved);
+        }
+    }
+    private void DrawClashEffects(GlcCanvas g)
+    {
+        foreach(var effect in Session.Combat.ClashEffects)
+        {
+            int frame=(int)((Session.Combat.Time-effect.Started)*ResourceMap.ShockwaveFps);
+            if(frame<0 || frame>=ResourceMap.ShockwaveFrames)continue;
+            float size=ResourceMap.ClashSize;
+            var saved=g.Save();g.TranslateTransform(effect.X,effect.Y);g.ScaleTransform(effect.Direction,1);
+            Picture(g,ResourceMap.AttackClash(frame),new(-size/2,-size/2,size,size));g.Restore(saved);
         }
     }
     private readonly string[] animationStates = ["", ""];
@@ -155,15 +168,15 @@ internal sealed class GameRenderer(GameSession session, GameAssets resources)
         string state = p.Hp == 0 ? "11_defeat" : p.Stun > 0 ? (p.Grounded ? "09_ground_hit" : "10_air_hit") : p.Charging ? "13_heavy_charge" : p.Attack is { Heavy: true } ? "14_heavy_attack" : p.Attack is { Dive: true } ? "15_jump_attack" : p.Attack is { Special: true } ? "16_special_cast" : p.Attack is { } atk ? atk.Height switch
         { AttackHeight.High => "05_attack_high", AttackHeight.Low => "06_attack_low", _ => "04_attack_middle" } :
             !p.Grounded ? "07_jump" : p.Crouching ? "08_duck" : p.Moving ? (p.MovingBackward ? "12_backwalk" : "02_move_right") : "01_idle";
-        if (animationStates[player] != state || Session.Combat.Time < animationStarts[player])
-        { animationStates[player] = state; animationStarts[player] = Session.Combat.Time; }
-        double animationAge = Session.Combat.Time - animationStarts[player];
+        if (animationStates[player] != state || p.AnimationTime < animationStarts[player])
+        { animationStates[player] = state; animationStarts[player] = p.AnimationTime; }
+        double animationAge = p.AnimationTime - animationStarts[player];
         int frame = Math.Min(ResourceMap.Frames - 1, (int)(animationAge * ResourceMap.FramesPerSecond));
         if (state == "01_idle") frame = ResourceMap.IdleFrame(p.IdleTime);
         if (state is "02_move_right" or "12_backwalk") frame = ResourceMap.WalkFrame(p.WalkDistance);
         if (state == "08_duck") frame = ResourceMap.CrouchPose(p.CrouchTime);
         if (p.Hp == 0) frame = Math.Min(ResourceMap.Frames - 1,
-            (int)((Session.Combat.Time - Session.Combat.ResultStarted) * ResourceMap.DefeatFps));
+            (int)((p.AnimationTime - p.DefeatStarted) * ResourceMap.DefeatFps));
         if (p.Hp > 0 && p.Attack is { } attack) frame = Math.Min(ResourceMap.Frames - 1, (int)((Session.Combat.Time - attack.Started) / (GameBalance.Startup + GameBalance.Active + GameBalance.Recovery) * ResourceMap.Frames));
         if (p.Hp > 0 && p.Charging) frame = Math.Min(11, (int)((Session.Combat.Time - p.ChargeStarted) / GameBalance.ChargeTime * 12));
         if (p.Hp > 0 && p.Attack is { Heavy: true } heavy) frame = ResourceMap.HeavyFrame(Session.Combat.Time - heavy.Started);
@@ -178,9 +191,15 @@ internal sealed class GameRenderer(GameSession session, GameAssets resources)
         else
         {
             // 원본의 공통 캔버스/발 기준을 유지. 피격 상자 높이와 표시 배율은 독립.
-            var saved = g.Save(); g.TranslateTransform(p.X, p.Y);
+            var saved = g.Save(); g.TranslateTransform(p.X + ResourceMap.HitShakeOffset(p), p.Y);
             g.ScaleTransform(p.Facing == ResourceMap.SourceFacing ? 1 : -1, 1);
             g.DrawImage(image, ResourceMap.SpriteRectangle); g.Restore(saved);
+        }
+        if(p.Charging && p.Hp>0)
+        {
+            int effectFrame=ResourceMap.ChargeEffectFrame(Session.Combat.Time-p.ChargeStarted);
+            var saved=g.Save();g.TranslateTransform(p.X,p.Y);g.ScaleTransform(p.Facing,1);
+            Picture(g,ResourceMap.HeavyCharge(player,effectFrame),ResourceMap.SpriteRectangle);g.Restore(saved);
         }
         Label(g, $"{player + 1}P", p.X, p.Y + 10, 18, color, true);
     }

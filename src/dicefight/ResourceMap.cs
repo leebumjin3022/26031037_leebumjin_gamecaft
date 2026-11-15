@@ -49,6 +49,20 @@ public static class ResourceMap
         return age < attack.Startup ? Math.Min(2, (int)(age / attack.Startup * 3)) : Math.Min(8, 3 + (int)((age - attack.Startup) * 18));
     }
     public const float ProjectileSize=100;
+    public const float ProjectileHitSize=180, ClashSize=220;
+    public const double ChargeEffectFps=24;
+    public static string ProjectileHit(int owner,int frame) => $"effects/projectile_hit_{(owner==0?"blue":"red")}/frame_{frame+1:00}.png";
+    public static string AttackClash(int frame) => $"effects/attack_clash/frame_{frame+1:00}.png";
+    public static string HeavyCharge(int player,int frame) => $"effects/heavy_charge_{(player==0?"blue":"red")}/frame_{frame+1:00}.png";
+    public static int ChargeEffectFrame(double age) => (int)(Math.Max(0,age)*ChargeEffectFps)%Frames;
+    // 실제 좌표와 충돌 판정에 영향을 주지 않는 렌더링 전용 떨림.
+    public static float HitShakeOffset(Fighter player)
+    {
+        if(player.HitShakeRemaining<=1e-8)return 0;
+        double elapsed=GameBalance.VictimHitStop-player.HitShakeRemaining;
+        float amplitude=3.5f*(float)(player.HitShakeRemaining/GameBalance.VictimHitStop);
+        return ((int)(elapsed*60)%2==0 ? 1 : -1)*amplitude;
+    }
     public static string Projectile(int owner,int frame) => $"effects/projectile_{(owner==0?"blue":"red")}/frame_{frame+1:00}.png";
     public static int CastFrame(double age) => age<GameBalance.CastStartup
         ? Math.Min(5,(int)(age/GameBalance.CastStartup*6))
@@ -70,3 +84,4 @@ public static class ResourceMap
     public static string Rotation(int frame) => $"dice/rotation/rotation_{frame + 1:00}.png";
     public static string Fighter(int player, string state, int frame) => $"team {(player == 0 ? "blue" : "red")}/{state}/frame_{frame + 1:00}.png";
 }
+
