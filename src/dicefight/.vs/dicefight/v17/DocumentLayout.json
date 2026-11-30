@@ -3,32 +3,12 @@
   "WorkspaceRootPath": "C:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_Gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{FCD8088D-B647-4A5B-8EBB-105B7D9675AA}|dicefight.csproj|c:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\gameassets.props||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
-      "RelativeMoniker": "D:0:0:{FCD8088D-B647-4A5B-8EBB-105B7D9675AA}|dicefight.csproj|solutionrelative:gameassets.props||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{FCD8088D-B647-4A5B-8EBB-105B7D9675AA}|dicefight.csproj|c:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\glccanvas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FCD8088D-B647-4A5B-8EBB-105B7D9675AA}|dicefight.csproj|solutionrelative:glccanvas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{FCD8088D-B647-4A5B-8EBB-105B7D9675AA}|dicefight.csproj|c:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\gameglobal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FCD8088D-B647-4A5B-8EBB-105B7D9675AA}|dicefight.csproj|solutionrelative:gameglobal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{FCD8088D-B647-4A5B-8EBB-105B7D9675AA}|dicefight.csproj|c:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\gamebalance.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FCD8088D-B647-4A5B-8EBB-105B7D9675AA}|dicefight.csproj|solutionrelative:gamebalance.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{FCD8088D-B647-4A5B-8EBB-105B7D9675AA}|dicefight.csproj|c:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\diveattacktests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FCD8088D-B647-4A5B-8EBB-105B7D9675AA}|dicefight.csproj|solutionrelative:diveattacktests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{FCD8088D-B647-4A5B-8EBB-105B7D9675AA}|dicefight.csproj|c:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\glc2d\\g2appbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FCD8088D-B647-4A5B-8EBB-105B7D9675AA}|dicefight.csproj|solutionrelative:glc2d\\g2appbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{FCD8088D-B647-4A5B-8EBB-105B7D9675AA}|dicefight.csproj|c:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\appmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{FCD8088D-B647-4A5B-8EBB-105B7D9675AA}|dicefight.csproj|solutionrelative:appmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{FCD8088D-B647-4A5B-8EBB-105B7D9675AA}|dicefight.csproj|c:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\glc2d\\g2appbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FCD8088D-B647-4A5B-8EBB-105B7D9675AA}|dicefight.csproj|solutionrelative:glc2d\\g2appbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,87 +18,24 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "GlcCanvas.cs",
-              "DocumentMoniker": "C:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_Gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\GlcCanvas.cs",
-              "RelativeDocumentMoniker": "GlcCanvas.cs",
-              "ToolTip": "C:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_Gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\GlcCanvas.cs",
-              "RelativeToolTip": "GlcCanvas.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-11T10:32:29.664Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "GameGlobal.cs",
-              "DocumentMoniker": "C:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_Gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\GameGlobal.cs",
-              "RelativeDocumentMoniker": "GameGlobal.cs",
-              "ToolTip": "C:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_Gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\GameGlobal.cs*",
-              "RelativeToolTip": "GameGlobal.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-11T10:32:21.97Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "GameBalance.cs",
-              "DocumentMoniker": "C:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_Gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\GameBalance.cs",
-              "RelativeDocumentMoniker": "GameBalance.cs",
-              "ToolTip": "C:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_Gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\GameBalance.cs",
-              "RelativeToolTip": "GameBalance.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-11T10:32:14.062Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "GameAssets.props",
-              "DocumentMoniker": "C:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_Gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\GameAssets.props",
-              "RelativeDocumentMoniker": "GameAssets.props",
-              "ToolTip": "C:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_Gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\GameAssets.props",
-              "RelativeToolTip": "GameAssets.props",
-              "ViewState": "AgIAAHUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
-              "WhenOpened": "2026-11-11T10:32:13.577Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "DiveAttackTests.cs",
-              "DocumentMoniker": "C:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_Gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\DiveAttackTests.cs",
-              "RelativeDocumentMoniker": "DiveAttackTests.cs",
-              "ToolTip": "C:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_Gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\DiveAttackTests.cs",
-              "RelativeToolTip": "DiveAttackTests.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-11T10:32:12.103Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
               "Title": "G2AppBase.cs",
               "DocumentMoniker": "C:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_Gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\glc2d\\G2AppBase.cs",
               "RelativeDocumentMoniker": "glc2d\\G2AppBase.cs",
               "ToolTip": "C:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_Gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\glc2d\\G2AppBase.cs",
               "RelativeToolTip": "glc2d\\G2AppBase.cs",
-              "ViewState": "AgIAAE8AAAAAAAAAAAAQwCQAAAAgAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-11T10:30:17.464Z"
+              "WhenOpened": "2026-11-11T10:30:17.464Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 1,
               "Title": "AppMain.cs",
               "DocumentMoniker": "C:\\\uC774\uBC94\uC9C4\\26031037_leebumjim_Gamecraft\\26031037_leebumjin_gamecaft\\src\\dicefight\\AppMain.cs",
               "RelativeDocumentMoniker": "AppMain.cs",

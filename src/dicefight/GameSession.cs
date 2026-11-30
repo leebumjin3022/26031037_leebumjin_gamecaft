@@ -54,7 +54,7 @@ public sealed class GameSession
             Remaining -= GameBalance.Step;
             if (Remaining <= 1e-8) Screen = Screen.Battle;
         }
-        else if (Screen == Screen.Result) Combat.Step(default, default); // KO 후에도 이펙트는 끝까지 재생
+        else if (Screen == Screen.Result) Combat.Step(default, default);
         else if (Screen == Screen.Battle)
         {
             Combat.StepInput(a, b);
@@ -62,7 +62,7 @@ public sealed class GameSession
         }
     }
 }
-// 렌더링 주기와 무관한 120 Hz 물리. 장시간 정지 뒤에는 최대 .1초만 처리.
+
 public sealed class FixedClock
 {
     private double accumulator;
@@ -74,5 +74,3 @@ public sealed class FixedClock
         { accumulator -= GameBalance.Step; step(); }
     }
 }
-
-

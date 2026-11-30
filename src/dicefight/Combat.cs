@@ -6,7 +6,7 @@ public sealed class AttackState(AttackHeight height, double started, int directi
 {
     public AttackHeight Height = height;
     public double Started = started;
-    public int Direction = direction; // 공격 시작 순간 고정
+    public int Direction = direction;
     public bool Consumed, ProjectileSpawned;
     public bool Heavy = heavy, Dive = dive, Special = special;
     public double LandedAt = -1;
@@ -21,9 +21,10 @@ public sealed class Fighter
     public int Facing, Power, MaxHp, Hp;
     public double Stun, SpecialCooldown;
     public double HitStopRemaining, HitShakeRemaining, AnimationTime, DefeatStarted;
-    // 히트스톱이 틱 중간에 끝나면 남은 시간만 진행한다 (.12초를 틱 단위로 반올림하지 않음).
+
     public double StepDelta = GameBalance.Step;
-    public bool Moving, Crouching, MovingBackward, Charging, AirAttackUsed;
+    public bool Moving, Crouching, MovingBackward, Charging, AirAttackUsed, DiveQueued, LandingAttackQueued;
+    public AttackHeight LandingAttackHeight;
     public double WalkDistance, IdleTime, CrouchTime, ChargeStarted;
     public int ChargeDirection;
     public float CurrentHeight => Crouching ? GameBalance.CrouchHeight : GameBalance.BodyHeight;
@@ -61,6 +62,7 @@ public sealed class Combat
     public void CancelInput()
     {
         foreach(var resolver in inputResolvers)resolver.Clear();
+        foreach(var player in Players)player.DiveQueued=player.LandingAttackQueued=false;
         CancelCharge();
     }
     public void CancelCharge()
@@ -72,7 +74,7 @@ public sealed class Combat
         int d = p.Attack?.Direction ?? p.Facing;
         float reach = p.Attack?.Heavy == true ? GameBalance.HeavyReach : p.Attack?.Dive == true ? GameBalance.DiveReach : GameBalance.Reach;
         float x = d > 0 ? p.X : p.X - GameBalance.BodyWidth / 2 - reach;
-        // 날아차기의 타격 영역은 발 주변에 두되 상단 공격으로 분류한다.
+
         float offset = p.Attack?.Dive == true ? 20 : GameBalance.AttackOffset(p.Attack?.Height ?? AttackHeight.Middle);
         return new(x, p.Y - offset
             - GameBalance.AttackThickness / 2, GameBalance.BodyWidth / 2 + reach,
@@ -97,12 +99,12 @@ public sealed class Combat
         ClashEffects.RemoveAll(effect => Time - effect.Started >= ResourceMap.ShockwaveDuration);
         if (Result.Length != 0)
         {
-            // 공중 KO도 바닥에 내려오며 사망 애니메이션이 끝나도록 물리만 진행.
+
             foreach (var player in Players) Move(player, default);
             return;
         }
         var a = Players[0]; var b = Players[1];
-        // 양쪽 입력을 같은 시각으로 확정한 뒤 판정한다.
+
         Prepare(a, b, first); Prepare(b, a, second);
         float oldA = a.X, oldB = b.X;
         Move(a, first); Move(b, second);
@@ -110,6 +112,7 @@ public sealed class Combat
         UpdateAnimation(a, oldA); UpdateAnimation(b, oldB);
         if (a.StepDelta > 1e-8 && a.Attack is null && !a.Charging) a.Facing = b.X >= a.X ? 1 : -1;
         if (b.StepDelta > 1e-8 && b.Attack is null && !b.Charging) b.Facing = a.X >= b.X ? 1 : -1;
+        StartQueuedAirAttack(a); StartQueuedAirAttack(b);
         SpawnProjectile(0); SpawnProjectile(1);
         foreach(var shot in Projectiles)shot.X+=shot.Direction*GameBalance.ProjectileSpeed*(float)GameBalance.Step;
 
@@ -126,7 +129,7 @@ public sealed class Combat
         }
         ResolveProjectileClashes();
         bool hitB=Active(a) && CanConnect(a,b), hitA=Active(b) && CanConnect(b,a);
-        // 모든 피해 후보를 먼저 모아 동시 타격을 대칭 처리한다.
+
         if (hitA && hitB)
         {
             double diff = (a.Attack!.Started + a.Attack.Startup) - (b.Attack!.Started + b.Attack.Startup);
@@ -135,7 +138,7 @@ public sealed class Combat
             else if (!GameBalance.SimultaneousDifferentHeightTrades) hitA = hitB = false;
         }
         int directionA = a.Attack?.Direction ?? a.Facing, directionB = b.Attack?.Direction ?? b.Facing;
-        // 피해 적용 전에 교차 영역을 저장: 동시 적중도 양쪽 효과를 생성한다.
+
         if (hitB) AddHitEffect(a, b);
         if (hitA) AddHitEffect(b, a);
         int damageA = a.Attack?.Heavy == true ? GameBalance.HeavyDamage(a.Power) : a.Power;
@@ -230,12 +233,17 @@ public sealed class Combat
             if (command.Attack && !p.AirAttackUsed)
             {
                 p.AirAttackUsed = true; p.Crouching = false;
-                p.Attack = new(AttackHeight.High, Time, p.Facing, dive: true);
-                p.VelocityY = GameBalance.DiveSpeedY;
+                if (p.VelocityY < -.001f) p.DiveQueued = true;
+                else if (p.VelocityY > .001f)
+                {
+                    p.LandingAttackQueued = true;
+                    p.LandingAttackHeight = command.Height;
+                }
+                else StartDive(p);
             }
             return;
         }
-        // 지상에서 동시 점프+공격은 점프 우선. 이후 공중에서 새 공격 입력으로 날아차기.
+
         if (command.Jump) { p.Crouching = false; p.CrouchTime = 0; p.VelocityY = -GameBalance.JumpSpeed; }
         else if (command.Attack)
         {
@@ -250,6 +258,24 @@ public sealed class Combat
                 p.Crouching = false; p.CrouchTime = 0;
             }
             else p.Attack = new(command.Height, Time, p.Facing);
+        }
+    }
+    private void StartDive(Fighter p)
+    {
+        p.DiveQueued = false;
+        p.Attack = new(AttackHeight.High, Time, p.Facing, dive: true);
+        p.VelocityY = GameBalance.DiveSpeedY;
+    }
+    private void StartQueuedAirAttack(Fighter p)
+    {
+        if (p.DiveQueued && p.StepDelta > 1e-8 && p.Hp > 0 && p.Stun <= 0 &&
+            p.Attack is null && !p.Grounded && p.VelocityY >= -.001f)
+            StartDive(p);
+        if (p.LandingAttackQueued && p.Grounded)
+        {
+            p.LandingAttackQueued = false;
+            if (p.StepDelta > 1e-8 && p.Hp > 0 && p.Stun <= 0 && p.Attack is null)
+                p.Attack = new(p.LandingAttackHeight, Time, p.Facing);
         }
     }
     private void Move(Fighter p, PlayerCommand command)
@@ -267,7 +293,7 @@ public sealed class Combat
         p.Y = Math.Min(GameBalance.Floor, p.Y + p.VelocityY * dt);
         if (p.Grounded)
         {
-            p.VelocityY = 0; p.AirAttackUsed = false;
+            p.VelocityY = 0; p.AirAttackUsed = p.DiveQueued = false;
             if (p.Attack is { Dive: true, LandedAt: < 0 } landed) landed.LandedAt = Time;
         }
         p.X = Math.Clamp(p.X, GameBalance.Left, GameBalance.Right);
@@ -289,7 +315,7 @@ public sealed class Combat
         if (a.StepDelta <= 1e-8 && b.StepDelta <= 1e-8) return;
         float overlap = GameBalance.BodyWidth - Math.Abs(a.X - b.X);
         int direction = a.X <= b.X ? -1 : 1;
-        // 정지 중인 캐릭터는 상대가 밀어도 이동하지 않는다.
+
         if (a.StepDelta <= 1e-8) { b.X = Math.Clamp(b.X-direction*overlap,GameBalance.Left,GameBalance.Right); return; }
         if (b.StepDelta <= 1e-8) { a.X = Math.Clamp(a.X+direction*overlap,GameBalance.Left,GameBalance.Right); return; }
         a.X = Math.Clamp(a.X + direction * overlap / 2, GameBalance.Left, GameBalance.Right);
@@ -309,6 +335,7 @@ public sealed class Combat
         victim.HitShakeRemaining = GameBalance.VictimHitStop;
         if (victim.Hp == 0) victim.DefeatStarted = victim.AnimationTime;
         victim.Crouching = victim.Charging = false; victim.CrouchTime = 0;
+        victim.DiveQueued = victim.LandingAttackQueued = false;
         victim.Stun = GameBalance.HitStun;
         victim.Knockback = direction * GameBalance.KnockbackSpeed;
         if (GameBalance.CancelAttackOnHit) victim.Attack = null;
@@ -323,7 +350,7 @@ public sealed class Combat
         p.HitShakeRemaining = Math.Max(0, p.HitShakeRemaining - GameBalance.Step);
         p.StepDelta = GameBalance.Step - stopped;
         p.AnimationTime += p.StepDelta;
-        // 공격/차징 시각을 이동시켜 전역 시간은 계속 가도 캐릭터 동작 나이는 정지한다.
+
         if (p.Attack is { } attack)
         {
             attack.Started += stopped;
@@ -338,10 +365,3 @@ public sealed class Combat
             Players[0].X <= Players[1].X ? 1 : -1, Time));
     }
 }
-
-
-
-
-
-
-

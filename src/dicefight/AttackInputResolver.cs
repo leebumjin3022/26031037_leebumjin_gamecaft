@@ -1,5 +1,5 @@
 namespace dicefight;
-// 두 번 누름과 단타를 확정한 뒤 Combat.Step에 전달한다.
+
 public sealed class AttackInputResolver
 {
     private double? firstPress;

@@ -1,10 +1,5 @@
-﻿// -------------------------------------------------------------------------------------------------------------------------------------------------------------
 // Author: 3dapi (https://github.com/3dapi)
-// -------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-/// <summary>
-/// WAV, MP3 오디오 재생을 위한 인터페이스.
-/// </summary>
 interface IG2Audio : IDisposable
 {
 	string FilePath { get; }
@@ -116,7 +111,7 @@ class G2Audio : IDisposable
 			((header[8] & 0x7F) <<  7) |
 			(header[9] & 0x7F);
 		var position = 10L + tagSize;
-		// ID3v2.4 footer가 있으면 10바이트 건너뜀.
+
 		if (header[3] == 4 && (header[5] & 0x10) != 0)
 		{
 			position += 10;
@@ -130,7 +125,7 @@ class G2Audio : IDisposable
 		{
 			return false;
 		}
-		// MPEG Audio frame sync: 11 bits
+
 		if (header[0] != 0xFF || (header[1] & 0xE0) != 0xE0)
 		{
 			return false;
@@ -138,13 +133,13 @@ class G2Audio : IDisposable
 		var version = (header[1] >> 3) & 0x03;
 		if (version == 1)
 		{
-			// MPEG version 01은 예약 값.
+
 			return false;
 		}
 		var layer = (header[1] >> 1) & 0x03;
 		if (layer != 1)
 		{
-			// Layer III만 MP3로 처리.
+
 			return false;
 		}
 		var bitrateIndex = (header[2] >> 4) & 0x0F;

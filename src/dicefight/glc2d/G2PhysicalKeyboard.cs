@@ -1,4 +1,3 @@
-// DiceFight extension: preserve numpad scan codes regardless of Num Lock.
 using System.Windows.Forms;
 sealed class G2PhysicalKeyboard : NativeWindow, IDisposable
 {

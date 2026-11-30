@@ -125,9 +125,3 @@ internal static class SelfTests
         report.Add($"총 {report.Count}개 / 실패 {failed}개"); File.WriteAllLines(Path.Combine(AppContext.BaseDirectory,"self-test-results.txt"),report); return failed==0?0:1;
     }
 }
-
-
-
-
-
-

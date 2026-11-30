@@ -1,6 +1,4 @@
-// -------------------------------------------------------------------------------------------------------------------------------------------------------------
 // Author: 3dapi (https://github.com/3dapi)
-// -------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 using System.Diagnostics;
 using System.Drawing;
@@ -31,7 +29,7 @@ abstract class G2AppBase : IDisposable
 
 	public static float ScreenScaleX => Instance?.ScaleX ?? throw new InvalidOperationException("ScreenScaleX::G2AppBase instance is not initialized.");
 	public static float ScreenScaleY => Instance?.ScaleY ?? throw new InvalidOperationException("ScreenScaleY::G2AppBase instance is not initialized.");
-	//-----------------------------------------------------------------------------------------------------------------------------------------
+
 	private readonly RenderForm _mainForm;
 	private readonly G2D2DContext _graphics;
 	private readonly G2AudioContext _audioContext;
@@ -43,14 +41,10 @@ abstract class G2AppBase : IDisposable
 	private Rectangle _originalWindowBounds;
 	private double _previousTime;
 
-	//-----------------------------------------------------------------------------------------------------------------------------------------
-	// Abstract methods to be implemented by derived classes
 	protected abstract void Initialize();
 	protected abstract void Update();
 	protected abstract void Render();
 
-	//-----------------------------------------------------------------------------------------------------------------------------------------
-	// Constructor
 	protected G2AppBase()
 	{
 		if (Instance != null)

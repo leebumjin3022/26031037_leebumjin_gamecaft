@@ -5,7 +5,6 @@ using Vortice.Mathematics;
 using Color=System.Drawing.Color;
 namespace dicefight;
 
-// glc2d 렌더 타깃 위의 작은 그리기 도우미. 모든 이미지/문자는 G2Texture/G2Font를 통한다.
 internal sealed class GlcCanvas : IDisposable
 {
     private readonly G2AppBase app;
@@ -40,9 +39,7 @@ internal sealed class GlcCanvas : IDisposable
     public void FillRectangle(Color color,RectangleF rect)=>Target.FillRectangle(Rect(rect),Brush(color));
     public void FillRectangle(Color color,float x,float y,float width,float height)=>FillRectangle(color,new(x,y,width,height));
     public void FillEllipse(Color color,float x,float y,float width,float height)=>Target.FillEllipse(new Ellipse(new Vector2(x+width/2,y+height/2),width/2,height/2),Brush(color));
-    public void DrawRectangle(Color color,float x,float y,float width,float height,float stroke=3)=>Target.DrawRectangle(new Rect(x,y,width,height),Brush(color),stroke);
     public void DrawLine(Color color,float x1,float y1,float x2,float y2,float stroke=2)=>Target.DrawLine(new Vector2(x1,y1),new Vector2(x2,y2),Brush(color),stroke);
-    public void Clear(Color color)=>Target.Clear(new Color4(color.R/255f,color.G/255f,color.B/255f,color.A/255f));
     public void Text(string text,float x,float y,float size,Color color,bool centered=false)
     {
         var key=(size,centered);

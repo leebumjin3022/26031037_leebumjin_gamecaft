@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("dicefight")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e8a4a66f696a90685b62a0013c2a1b73937d19d8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ed6bff6789ecfc8d5fdb629c908b894a078352d0")]
 [assembly: System.Reflection.AssemblyProductAttribute("dicefight")]
 [assembly: System.Reflection.AssemblyTitleAttribute("dicefight")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

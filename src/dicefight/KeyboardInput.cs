@@ -1,5 +1,5 @@
 namespace dicefight;
-// Windows 키 메시지의 물리 스캔 코드 사용: Num Lock과 무관하게 키패드를 식별.
+
 public sealed class KeyboardInput
 {
     private readonly HashSet<int> held = [], pressed = [];
@@ -23,5 +23,3 @@ public sealed class KeyboardInput
             Held(high) && !Held(low) ? AttackHeight.High : Held(low) && !Held(high) ? AttackHeight.Low : AttackHeight.Middle, Held(low) && !Held(high), AttackHeld: Held(attack));
     }
 }
-
-

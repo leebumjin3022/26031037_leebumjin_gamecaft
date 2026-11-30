@@ -1,6 +1,6 @@
 using System.Text.Json;
 namespace dicefight;
-// 수업 glc2d 실행 구조: G2AppBase.Run → Initialize / Update / Render.
+
 internal sealed class GameMain(bool smoke=false) : G2AppBase
 {
     private GameSession session=new();
@@ -31,7 +31,7 @@ internal sealed class GameMain(bool smoke=false) : G2AppBase
             if(TotalTime<nextScene)return;
             if(++smokeIndex>=scenes.Count)
             {
-                // 모든 제출 이미지를 glc2d의 실제 텍스처 로더로 검증한다.
+
                 foreach(string path in AssetAudit.Required.Where(p=>p.EndsWith(".png")))assets!.Get(path);
                 File.WriteAllText(Path.Combine(AppContext.BaseDirectory,"glc2d-smoke.json"),JsonSerializer.Serialize(new{
                     Result="PASS",Engine="G2AppBase / Direct2D",Scenes=scenes.Select(s=>s.Name),Frames=renderedFrames,

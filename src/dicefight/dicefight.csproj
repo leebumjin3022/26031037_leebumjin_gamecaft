@@ -5,7 +5,6 @@
     <TargetFramework>net9.0-windows7.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <!-- glc2d 자체의 RenderForm을 위한 의존성. 게임 화면은 Direct2D로 렌더링. -->
     <UseWindowsForms>True</UseWindowsForms>
     <StartupObject>dicefight.AppMain</StartupObject>
   </PropertyGroup>

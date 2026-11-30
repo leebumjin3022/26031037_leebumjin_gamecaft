@@ -1,13 +1,11 @@
-﻿// -------------------------------------------------------------------------------------------------------------------------------------------------------------
 // Author: 3dapi (https://github.com/3dapi)
-// -------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 using Vortice.Direct2D1;
 using Vortice.Mathematics;
 
 class G2Texture : IDisposable
 {
-	// 텍스처 데이터를 저장하는 내부 클래스.
+
 	private class TextureData
 	{
 		public ID2D1Bitmap Bitmap = null!;
@@ -17,7 +15,6 @@ class G2Texture : IDisposable
 
 	public string FilePath { get; }
 
-	// 텍스처 데이터와 관련된 필드.
 	private TextureData? _textureData;
 
 	public G2Texture(string filePath)
@@ -52,7 +49,6 @@ class G2Texture : IDisposable
 		renderTarget.DrawBitmap(_textureData!.Bitmap, opacity, interpolationMode);
 	}
 
-	// 원본 Texture 크기를 유지하면서 지정한 위치에 출력합니다.
 	public void Draw(float x, float y, float opacity = 1.0f, BitmapInterpolationMode interpolationMode = BitmapInterpolationMode.Linear)
 	{
 		ID2D1RenderTarget renderTarget = G2AppBase.Instance?.RenderTarget ?? throw new InvalidOperationException("G2Texture::G2AppBase instance is not initialized.");

@@ -4,7 +4,7 @@ internal static class AppMain
     [STAThread]
     private static int Main(string[] args)
     {
-        ApplicationConfiguration.Initialize(); // glc2d RenderForm의 DPI/창 초기화
+        ApplicationConfiguration.Initialize();
         try
         {
             if(args.Contains("--self-test"))return SelfTests.Run();

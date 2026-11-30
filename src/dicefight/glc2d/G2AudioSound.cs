@@ -1,13 +1,11 @@
-// -------------------------------------------------------------------------------------------------------------------------------------------------------------
 // Author: 3dapi (https://github.com/3dapi)
-// -------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 using Vortice.Multimedia;
 using Vortice.XAudio2;
 
 class G2AudioSound : IG2Audio
 {
-	// WAV 파일 데이터를 저장하는 내부 클래스.
+
 	private class WavData
 	{
 		public WaveFormat Format = null!;
@@ -18,7 +16,6 @@ class G2AudioSound : IG2Audio
 
 	public string FilePath { get; }
 
-	// WAV 파일 데이터와 관련된 필드.
 	private WavData? _wavData;
 	private readonly AudioBuffer _playBuffer;
 	private readonly IXAudio2SourceVoice _sourceVoice;
@@ -82,7 +79,7 @@ class G2AudioSound : IG2Audio
 
 	public void Dispose()
 	{
-		// XAudio2 보이스를 먼저 파괴해 콜백/PCM 접근이 끝난 뒤 메모리를 해제한다.
+
         _sourceVoice.Stop();
         _sourceVoice.DestroyVoice();
         _sourceVoice.Dispose();

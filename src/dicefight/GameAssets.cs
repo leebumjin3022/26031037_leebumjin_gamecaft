@@ -1,7 +1,6 @@
 using System.Buffers.Binary;
 namespace dicefight;
 
-// PNG는 glc2d의 WIC/Direct2D 텍스처로 직접 로드한다. GDI+ 렌더링은 사용하지 않는다.
 internal sealed class GameTexture : IDisposable
 {
     public G2Texture Texture { get; }
